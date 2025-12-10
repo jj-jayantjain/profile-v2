@@ -1,0 +1,223 @@
+/* Custom CSS for the Portfolio */
+
+:root {
+    /* Define color variables for easy theme switching */
+    --primary-color: #00bcd4; /* Cyan/Teal */
+    --secondary-color: #ff9800; /* Orange/Amber */
+    --text-dark: #f8f9fa; /* Light text for dark mode */
+    --text-light: #212529; /* Dark text for light mode */
+    --bg-dark: #121212; /* Very dark background */
+    --bg-light: #ffffff; /* White background */
+    --bg-dark-subtle: #1e1e1e;
+    --bg-light-subtle: #f0f0f0;
+}
+
+/* Base Styles (Dark Mode First - enforced by body class) */
+body {
+    font-family: 'Fira Code', monospace; /* A coder-friendly font stack */
+    background-color: var(--bg-dark) !important;
+    color: var(--text-dark) !important;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Custom Nav: Slightly transparent for depth */
+.custom-nav {
+    background-color: rgba(18, 18, 18, 0.95);
+    border-bottom: 1px solid var(--primary-color);
+}
+.custom-nav .nav-link:hover {
+    color: var(--primary-color) !important;
+}
+
+/* Hero Section: High Contrast */
+.hero-section {
+    background: linear-gradient(135deg, var(--bg-dark), #000000);
+}
+.hero-section .display-1 {
+    font-size: 5rem;
+}
+.text-primary {
+    color: var(--primary-color) !important;
+}
+.text-warning {
+    color: var(--secondary-color) !important;
+}
+.btn-primary {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    color: var(--text-light) !important;
+}
+.btn-primary:hover {
+    background-color: #008394 !important; /* Darker primary */
+    border-color: #008394 !important;
+}
+
+/* About Me: Stylized Profile Image Frame */
+.profile-frame {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    border: 5px solid var(--primary-color);
+    box-shadow: 0 0 20px rgba(0, 188, 212, 0.5); /* Glowing effect */
+    overflow: hidden;
+    background-color: var(--bg-dark-subtle);
+}
+.profile-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Experience Section: Timeline Style (Artistic Design) */
+.timeline {
+    position: relative;
+    padding: 20px 0;
+}
+.timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background-color: var(--secondary-color);
+    margin-left: -1px;
+}
+.timeline-item {
+    position: relative;
+    margin-bottom: 50px;
+    width: 50%;
+    padding: 0 40px;
+}
+.timeline-item:nth-child(even) {
+    left: 50%;
+    text-align: left;
+}
+.timeline-item:nth-child(odd) {
+    left: 0;
+    text-align: right;
+    transform: translateX(-100%);
+}
+.timeline-content {
+    border: 1px solid var(--secondary-color);
+    box-shadow: 0 0 10px rgba(255, 152, 0, 0.3);
+}
+.timeline-item::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: var(--primary-color);
+    border: 3px solid var(--secondary-color);
+    border-radius: 50%;
+    top: 20px;
+    z-index: 1;
+}
+.timeline-item:nth-child(odd)::after {
+    right: -5px;
+}
+.timeline-item:nth-child(even)::after {
+    left: 50%;
+    margin-left: -5px;
+}
+
+/* Capabilities Section: Iconic Circle Grid */
+.icon-circle {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.icon-circle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px var(--primary-color);
+}
+/* Ensure icons are correctly styled for colors defined in HTML */
+.fa-js-square { color: black !important; } /* Overriding Font Awesome color */
+
+/* Footer */
+.footer-custom {
+    background-color: var(--bg-dark-subtle);
+}
+.hover-primary:hover {
+    color: var(--primary-color) !important;
+}
+
+/* 9. Light Mode Theme Switch */
+[data-bs-theme="light"] {
+    --primary-color: #008394; /* Darker teal for light mode primary */
+    --secondary-color: #d84315; /* Dark red/orange */
+    --text-dark: #212529;
+    --text-light: #f8f9fa;
+    --bg-dark: #f0f0f0;
+    --bg-light: #ffffff;
+    --bg-dark-subtle: #e9ecef;
+    --bg-light-subtle: #ffffff;
+
+    background-color: var(--bg-dark) !important;
+    color: var(--text-dark) !important;
+}
+
+[data-bs-theme="light"] .custom-nav {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-bottom: 1px solid var(--primary-color);
+}
+
+[data-bs-theme="light"] .navbar-brand,
+[data-bs-theme="light"] .nav-link {
+    color: var(--text-dark) !important;
+}
+
+[data-bs-theme="light"] .hero-section {
+    background: linear-gradient(135deg, var(--bg-dark-subtle), var(--bg-light));
+}
+
+[data-bs-theme="light"] .bg-dark-subtle {
+    background-color: var(--bg-dark-subtle) !important;
+    color: var(--text-dark) !important;
+}
+
+[data-bs-theme="light"] .timeline-content {
+    background-color: var(--bg-light) !important;
+}
+
+[data-bs-theme="light"] .card.bg-dark {
+    background-color: var(--bg-light) !important;
+    color: var(--text-dark) !important;
+}
+[data-bs-theme="light"] .text-white-50 {
+    color: var(--text-dark) !important;
+}
+[data-bs-theme="light"] .btn-outline-primary {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+[data-bs-theme="light"] .btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+}
+
+/* Media Query for Timeline on smaller screens */
+@media (max-width: 768px) {
+    .timeline::before {
+        left: 20px; /* Move line to the left */
+    }
+    .timeline-item, .timeline-item:nth-child(even) {
+        width: 100%;
+        left: 0;
+        padding-left: 60px; /* Space for the line and dot */
+        text-align: left;
+        transform: none; /* Remove horizontal shift */
+    }
+    .timeline-item:nth-child(odd)::after {
+        right: auto;
+        left: 17px;
+    }
+    .timeline-item:nth-child(even)::after {
+        left: 17px;
+        margin-left: 0;
+    }
+}
